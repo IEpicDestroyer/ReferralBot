@@ -44,8 +44,10 @@ class Referral(object):
 
 #        if not resp_json['response']['data']['isActiveAccount']:
 #            raise InvalidCodeException()
+        
+#        return True
 
-        return True
+        return check_format(self)
 
     def check_format(self) -> bool:
         matcher = re.compile(self._config.code_regex, re.IGNORECASE)
