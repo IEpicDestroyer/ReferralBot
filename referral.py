@@ -32,18 +32,22 @@ class Referral(object):
         """
 
 # 2021/03/07: quick and dirty fix
-        data = {"service": "account", "operation": "isValidReferral", "params": {"referralCode": self._code}}
-        resp = requests.post('https://publicmobile.ca/proxy', json=data)
-        resp_json = resp.json()
+# 2024/02/09: the proxy gives a 404.  Disable validation
+# next try should be screen scrape https://publicmobile.ca/en/on/plans?referral=XXXXXX#ALL for appearance of the "you received a referral credit" popup
+#        data = {"service": "account", "operation": "isValidReferral", "params": {"referralCode": self._code}}
+#        resp = requests.post('https://publicmobile.ca/proxy', json=data)
+#        resp_json = resp.json()
 
-        logging.info(json.dumps(resp_json))
+#        logging.info(json.dumps(resp_json))
 
-        logging.info(resp_json['response']['data']['isActiveAccount'])
+#        logging.info(resp_json['response']['data']['isActiveAccount'])
 
-        if not resp_json['response']['data']['isActiveAccount']:
-            raise InvalidCodeException()
+#        if not resp_json['response']['data']['isActiveAccount']:
+#            raise InvalidCodeException()
+        
+#        return True
 
-        return True
+        return check_format(self)
 
     def check_format(self) -> bool:
         matcher = re.compile(self._config.code_regex, re.IGNORECASE)
